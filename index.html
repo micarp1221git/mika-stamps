@@ -2663,4 +2663,12 @@ q.addEventListener('input',run);qx.addEventListener('click',function(){q.value='
 window.addEventListener('scroll',function(){var s=window.scrollY>240;bar.classList.toggle('stuck',window.scrollY>80);totop.classList.toggle('on',s)},{passive:true});
 totop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
 })();
+(function(){try{
+var f=(new URLSearchParams(location.search).get('f')||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,20);
+if(!f||!navigator.sendBeacon)return;
+var U='https://sagyoudai.micarp1221.workers.dev/api/beacon';
+var send=function(s){try{navigator.sendBeacon(U,JSON.stringify({p:'link',s:s,f:f}))}catch(e){}};
+send('stamps-visit');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="line.me/"]');if(a)send('stamps-store')},true);
+}catch(e){}})();
 </script></body></html>

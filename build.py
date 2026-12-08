@@ -229,6 +229,20 @@ totop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smoot
 })();"""
 
 
+# 2026-12-08 プロフィールのリンクを押した数・ストアへ行った数（会議_20261208・みかさん「押した数が数えられるものに変えるのはOK」）
+#   ?f=ig-profile のように経路つきで開かれたときだけ動く（ふつうに開いた人には何もしない）。
+#   送るのは数える名前（stamps-visit／stamps-store）と ?f= だけ。名前・メール・IPは送らない（訪問者の区別は作業台が1日単位のハッシュで作る）。
+#   受け口は作業台の公開の口 /api/beacon の p:"link"（mika-links と同じ形）＝作業台のデプロイ不要。
+#   数え方: s="stamps-visit"＝リンクから来た人／s="stamps-store"＝そのうち作品を押してLINEストアへ行った人（同じ人は1日1回）
+BEACON_JS = r"""(function(){try{
+var f=(new URLSearchParams(location.search).get('f')||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,20);
+if(!f||!navigator.sendBeacon)return;
+var U='https://sagyoudai.micarp1221.workers.dev/api/beacon';
+var send=function(s){try{navigator.sendBeacon(U,JSON.stringify({p:'link',s:s,f:f}))}catch(e){}};
+send('stamps-visit');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="line.me/"]');if(a)send('stamps-store')},true);
+}catch(e){}})();"""
+
 def price_tag(item: dict) -> str:
     p = item.get("price")
     return f'<span class="price">¥{p}<small>〜</small></span>' if p else ""
@@ -415,7 +429,7 @@ def build() -> str:
         '<p class="copy">© Experisent</p>\n'
         "</footer>\n</div>\n"
         '<button type="button" class="totop" id="totop" aria-label="いちばん上へ">↑</button>\n'
-        "<script>\n" + SEARCH_JS + "\n</script></body></html>\n"
+        "<script>\n" + SEARCH_JS + "\n" + BEACON_JS + "\n</script></body></html>\n"
     )
 
 
