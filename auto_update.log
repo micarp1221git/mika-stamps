@@ -1179,3 +1179,30 @@ sent 1578943357508648971
 2026-12-08 20:17:47 新作なし（販売中106・掲載472）
 2026-12-08 20:17:47 新作なし（販売中106・掲載472）
 ✅ index.html を書き出しました（473作品）
+2026-12-09 10:17:49 追加してpushしました: [('次回予告で返事！映画フィルムの大テロップ', '👋 あいさつ・返事', '38569747')]
+2026-12-09 10:17:49 （Discord通知なし）新作を追加: ・次回予告で返事！映画フィルムの大テロップ（👋 あいさつ・返事）
+2026-12-09 10:17:49 追加してpushしました: [('次回予告で返事！映画フィルムの大テロップ', '👋 あいさつ・返事', '38569747')]
+2026-12-09 10:17:49 （Discord通知なし）新作を追加: ・次回予告で返事！映画フィルムの大テロップ（👋 あいさつ・返事）
+2026-12-09 15:18:43 新作なし（販売中99・掲載473）
+2026-12-09 15:18:43 新作なし（販売中99・掲載473）
+2026-12-09 20:17:50 新作なし（販売中99・掲載473）
+2026-12-09 20:17:50 新作なし（販売中99・掲載473）
+2026-12-10 10:17:06 🚨 想定外のエラー: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://creator.line.me/my/CrgbaKARzcSokoLB/sticker/?status=all&query=&page=1
+Call log:
+  - navigating to "https://creator.line.me/my/CrgbaKARzcSokoLB/sticker/?status=all&query=&page=1", waiting until "networkidle"
+
+❌ 送れませんでした: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-12-10 10:17:06 🚨 想定外のエラー: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://creator.line.me/my/CrgbaKARzcSokoLB/sticker/?status=all&query=&page=1
+Call log:
+  - navigating to "https://creator.line.me/my/CrgbaKARzcSokoLB/sticker/?status=all&query=&page=1", waiting until "networkidle"
+
+2026-12-10 15:18:01 🚨 想定外のエラー: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://creator.line.me/my/CrgbaKARzcSokoLB/sticker/?status=all&query=&page=1", waiting until "networkidle"
+
+sent 1580468626526437486
+2026-12-10 15:18:01 🚨 想定外のエラー: Page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://creator.line.me/my/CrgbaKARzcSokoLB/sticker/?status=all&query=&page=1", waiting until "networkidle"
+
+✅ index.html を書き出しました（483作品）
