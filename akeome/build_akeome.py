@@ -262,7 +262,7 @@ def render(d: dict, items: list) -> str:
         '<meta name="description" content="' + DESC + '">\n'
         '<meta property="og:title" content="年末年始のLINEスタンプ｜ボイストレーナーみか">\n'
         '<meta property="og:description" content="' + DESC + '">\n'
-        '<meta property="og:image" content="' + PAGE_URL + 'ogp.png">\n'
+        '<meta property="og:image" content="' + PAGE_URL + 'ogp-mika.png">\n'
         '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
         '<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">\n'
         '<meta property="og:url" content="' + PAGE_URL + '">\n'
