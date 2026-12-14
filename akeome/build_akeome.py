@@ -39,7 +39,12 @@ RECORD = HERE / "akeome-data.json"   # 載せた物の控え（題名・商品ID
 STICKERS = pathlib.Path.home() / "line-stickers" / "sticker"
 AUTHOR_URL = "https://store.line.me/stickershop/author/301799/ja"
 ALL_URL = "https://micarp1221git.github.io/mika-stamps/"
-LABEL_MAX = 10   # 3列・幅390pxで1行に入る字数
+PAGE_URL = ALL_URL + "akeome/"
+# タブのしるし（緑の地＝LINEスタンプの色・黄色い顔＝このページの見出しの色）。LINEのロゴ（緑の地に白いふきだし）には寄せない
+ICON = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2256%22%20height%3D%2256%22%20rx%3D%2216%22%20fill%3D%22%2306C755%22%20stroke%3D%22%232A2833%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M32%2015c-11%200-19.5%206.9-19.5%2015.4%200%205%202.9%209.4%207.5%2012.200L18.6%2050l7.8-4.300c1.8.4%203.6.6%205.6.6%2011%200%2019.5-6.9%2019.5-15.400S43%2015%2032%2015z%22%20fill%3D%22%23FFC93C%22%20stroke%3D%22%232A2833%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2229%22%20r%3D%222.7%22%20fill%3D%22%232A2833%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2229%22%20r%3D%222.7%22%20fill%3D%22%232A2833%22%2F%3E%3Cpath%20d%3D%22M25%2035.200c2%202.7%204.4%203.9%207%203.900s5-1.2%207-3.9%22%20fill%3D%22none%22%20stroke%3D%22%232A2833%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+# 共有したときのカードの文（ページの中には出ない）。枠の名前を並べただけにする
+DESC = "ボイストレーナーみかの、年末年始のLINEスタンプ。喪中でも使える物、あけおめ、年越し・お正月、年末の連絡。"
+LABEL_MAX = 10   # 小さい枠（3列・幅390px・10.5px）で1行に入る字数
 
 SECTIONS = [("mochu", "喪中でも使える"), ("new", "新着のあけおめ"), ("shogatsu", "年越し・お正月"), ("nenmatsu", "年末の連絡")]
 # 各段で大きく見せる物（王道）。段ごとに先頭の2つまで。ここに無い段は、並びの先頭2つを大きくする
@@ -116,31 +121,44 @@ SETS = [
 ]
 
 STYLE = """*{margin:0;padding:0;box-sizing:border-box}
-:root{--cream:#FFF6E9;--ink:#33323E;--sun:#FFC93C;--line:#2A2833;--mute:#6b6577}
+:root{--cream:#FFF6E9;--ink:#33323E;--coral:#FF7A59;--mint:#3FC4B0;--sun:#FFC93C;--line:#2A2833;--mute:#6b6577}
 body{background:var(--cream);color:var(--ink);
   font-family:"Hiragino Maru Gothic ProN","ヒラギノ丸ゴ ProN","Hiragino Sans",sans-serif;
   line-height:1.6;-webkit-text-size-adjust:100%}
-.wrap{max-width:720px;margin:0 auto;padding:0 12px 56px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px 72px}
 a{color:inherit}
-h1{font-size:22px;font-weight:800;letter-spacing:.02em;line-height:1.35;padding:26px 0 0}
-section{margin-top:34px}
-h2{display:inline-block;position:relative;z-index:0;font-size:17px;font-weight:800;line-height:1.35;padding:0 .1em}
-h2::after{content:"";position:absolute;left:0;right:0;bottom:.08em;height:.36em;background:var(--sun);z-index:-1}
-.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-.big.one{grid-template-columns:minmax(0,1fr);max-width:260px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px;margin-top:16px}
-.s{display:block;min-width:0;text-decoration:none}
-.s img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;
-  background:#fff;border:1.5px solid var(--line);border-radius:6px;padding:6px}
-.s span{display:block;font-weight:800;line-height:1.4}
-.big .s span{font-size:14px;margin-bottom:5px}
-.big .s img{border-width:2px;padding:10px}
-.grid .s img{padding:4px}
-.grid .s span{font-size:10px;margin-top:4px;color:var(--mute)}
-section{padding-top:22px;border-top:1.5px solid var(--line)}
-@media(min-width:560px){.big .s span{font-size:16px}.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 12px}.grid .s span{font-size:12px}}
-footer{margin-top:44px;padding-top:16px;border-top:1.5px solid var(--line);font-size:14px;font-weight:800}
-footer a{display:block;padding:9px 0}"""
+header{position:relative;text-align:center;padding:30px 12px 8px;overflow:hidden}
+header .dots{position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(var(--sun) 3px,transparent 3px),radial-gradient(var(--mint) 3px,transparent 3px);
+  background-size:52px 52px,52px 52px;background-position:0 0,26px 26px;opacity:.22}
+header h1{position:relative;font-size:clamp(24px,6vw,40px);font-weight:800;letter-spacing:.02em;line-height:1.3}
+header h1 em{font-style:normal;display:inline-block;position:relative;padding:0 .1em}
+header h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.34em;background:var(--sun);border-radius:99px;z-index:-1}
+section{margin-top:38px}
+section.alt{background:#fff;border-radius:22px;padding:18px 14px 20px;margin-top:34px}
+h2{display:inline-block;position:relative;z-index:0;font-size:clamp(19px,4.4vw,24px);font-weight:800;padding:0 .1em;line-height:1.35}
+h2::after{content:"";position:absolute;left:0;right:0;bottom:.08em;height:.36em;background:var(--sun);border-radius:99px;z-index:-1;opacity:.9}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.big.one{grid-template-columns:minmax(0,1fr);max-width:300px}
+.big.one .card h3{min-height:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.card{position:relative;min-width:0;background:#fff;border:2.5px solid var(--line);border-radius:18px;padding:10px;
+  text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:8px;box-shadow:4px 4px 0 var(--line);
+  transition:transform .12s ease,box-shadow .12s ease}
+.card:hover{transform:translate(-2px,-3px);box-shadow:7px 8px 0 var(--line)}
+.card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.thumb{position:relative;background:var(--cream);border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+section.alt .thumb{background:var(--cream)}
+.thumb::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(51,50,62,.09) 2px,transparent 2px);background-size:14px 14px}
+.thumb img{position:relative;display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:8px}
+.card h3{font-size:14.5px;font-weight:800;line-height:1.4;min-height:2.8em;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+.grid .card{border-width:2px;border-radius:14px;padding:6px;gap:5px;box-shadow:3px 3px 0 var(--line)}
+.grid .thumb{padding:5px;border-radius:9px}
+.grid .card h3{font-size:10.5px;line-height:1.35;min-height:2.7em;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+@media(min-width:640px){.big{gap:16px;max-width:720px}.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.card h3{font-size:16px}.grid .card h3{font-size:13px}.grid .card{padding:10px}}
+footer{margin-top:44px;display:grid;gap:12px;max-width:420px}
+footer a{display:block;background:#fff;border:2.5px solid var(--line);border-radius:99px;padding:12px 18px;font-size:15px;font-weight:800;
+  text-decoration:none;text-align:center;box-shadow:3px 3px 0 var(--line)}"""
 
 
 def norm(s: str) -> str:
@@ -211,6 +229,11 @@ def collect(offline: bool) -> tuple[dict, list, list]:
     return d, items, skipped
 
 
+def wb(label: str) -> str:
+    """一言の折り返しは、言葉の切れ目（・ の へ で に を）のあとだけにする"""
+    return re.sub(r"([・のへでにを])(?=.)", r"\1<wbr>", html.escape(label))
+
+
 def render(d: dict, items: list) -> str:
     secs = []
     for key, name in SECTIONS:
@@ -220,20 +243,29 @@ def render(d: dict, items: list) -> str:
         def cell(i, big):
             url = d["url_pattern"].replace("<id>", str(i["id"]))
             img = f'<img src="{d["img_pattern"].replace("<id>", str(i["id"]))}" alt="{html.escape(i["title"])}" width="240" height="240">'
-            lab = f'<span>{html.escape(i["label"])}</span>'
-            return f'<a class="s" href="{url}" target="_blank" rel="noopener">' + (lab + img if big else img + lab) + "</a>"
+            return (f'<a class="card" href="{url}" target="_blank" rel="noopener">'
+                    f'<div class="thumb">{img}</div><h3>{wb(i["label"])}</h3></a>')
         bigs = [i for i in its if i["no"] in BIG][:BIG_MAX] or its[:BIG_MAX]
         rest = [i for i in its if i not in bigs]
         body = f'<div class="big{" one" if len(bigs) == 1 else ""}">\n' + "\n".join(cell(i, True) for i in bigs) + "\n</div>"
         if rest:
             body += '\n<div class="grid">\n' + "\n".join(cell(i, False) for i in rest) + "\n</div>"
-        secs.append(f'<section id="{key}"><h2>{html.escape(name)}</h2>\n{body}</section>')
+        alt = ' class="alt"' if len(secs) % 2 else ""
+        secs.append(f'<section id="{key}"{alt}><h2>{html.escape(name)}</h2>\n{body}</section>')
+    og = next((i for i in items if i["no"] == "0436"), None) or next((i for i in items if i["section"] != "mochu"), items[0])
+    og_img = d["img_pattern"].replace("<id>", str(og["id"]))
     return (
         '<!doctype html><html lang="ja"><head><meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
-        '<title>年末年始のLINEスタンプ</title>\n'
+        '<title>年末年始のLINEスタンプ｜ボイストレーナーみか</title>\n'
+        '<link rel="icon" href="' + ICON + '">\n'
+        '<meta name="description" content="' + DESC + '">\n'
+        '<meta property="og:title" content="年末年始のLINEスタンプ｜ボイストレーナーみか">\n'
+        '<meta property="og:description" content="' + DESC + '">\n'
+        f'<meta property="og:image" content="{og_img}">\n'
+        '<meta property="og:url" content="' + PAGE_URL + '">\n'
         f"<style>\n{STYLE}\n</style></head><body><div class=\"wrap\">\n"
-        "<h1>年末年始のLINEスタンプ</h1>\n" + "\n".join(secs) + "\n"
+        '<header><div class="dots"></div>\n<h1>ボイストレーナーみかの<br><em>年末年始のLINEスタンプ</em></h1></header>\n' + "\n".join(secs) + "\n"
         "<footer>\n"
         f'<a href="{ALL_URL}">スタンプの一覧</a>\n'
         f'<a href="{d["author_page"]}" target="_blank" rel="noopener">LINE STORE の作者ページ</a>\n'
